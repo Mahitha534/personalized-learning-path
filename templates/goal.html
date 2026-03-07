@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="card">
+<h2>Select Programming Language</h2>
+
+<form method="POST">
+<select name="language" required>
+    <option value="">-- Select Language --</option>
+    <option value="C">C</option>
+    <option value="C++">C++</option>
+    <option value="Python">Python</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="Java">Java</option>
+    <option value="Data Structures">Data Structures</option>
+    <option value="SQL">SQL</option>
+
+</select>
+
+<button type="submit">View Path</button>
+
+</form>
+
+</div>

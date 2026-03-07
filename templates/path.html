@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Path</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+
+    <h2>{{ language }} Learning Path</h2>
+
+    {% if path %}
+        <ul style="text-align:left;">
+            {% for item in path %}
+                <li>{{ loop.index }}. {{ item }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No learning path available.</p>
+    {% endif %}
+
+    <br>
+
+    <!-- 🎥 WATCH VIDEO BUTTON -->
+    {% if video %}
+        <a href="{{ video }}" target="_blank">
+            <button type="button">Watch Full Course Video</button>
+        </a>
+        <br><br>
+    {% endif %}
+
+    <!-- TAKE TEST BUTTON -->
+    <form action="/test">
+        <button type="submit">Take Test</button>
+    </form>
+
+    <br>
+
+    <form action="/dashboard">
+        <button type="submit">Back to Dashboard</button>
+    </form>
+
+</div>
+
+</body>
+</html>

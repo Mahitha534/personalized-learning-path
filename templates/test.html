@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ language }} Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+
+    <h2>{{ language }} Test</h2>
+
+    <form method="POST">
+
+        {% for q in quiz %}
+            {% set question_index = loop.index0 %}
+            <div style="text-align:left; margin-bottom:20px;">
+                <p><b>{{ loop.index }}. {{ q.q }}</b></p>
+
+                {% for option in q.o %}
+                    <label>
+                        <input type="radio"
+                               name="question{{ question_index }}"
+                               value="{{ option }}"
+                               required>
+                        {{ option }}
+                    </label>
+                    <br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Test</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

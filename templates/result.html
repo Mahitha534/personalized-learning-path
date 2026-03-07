@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Result</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+
+        .container{
+            background: white;
+            width: 600px;
+            margin: auto;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        ul{
+            text-align: left;
+        }
+
+        a{
+            text-decoration: none;
+            padding:10px 15px;
+            background:#007BFF;
+            color:white;
+            border-radius:5px;
+        }
+
+        a:hover{
+            background:#0056b3;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Your Score: {{ score }} / {{ total }}</h1>
+
+<h2>Percentage: {{ "%.2f"|format(percentage) }}%</h2>
+
+
+{% if percentage >= 80 %}
+    <h2 style="color:green;">✅ Excellent Performance!</h2>
+
+{% elif percentage >= 50 %}
+    <h2 style="color:orange;">⚠ Average Performance</h2>
+
+{% else %}
+    <h2 style="color:red;">❌ Weak Performance</h2>
+
+{% endif %}
+
+<hr>
+
+
+{% if weak_topics %}
+
+<h3>Your Weak Areas:</h3>
+
+<ul>
+
+{% for topic in weak_topics %}
+
+<li>
+
+<b>{{ topic }}</b>
+
+{% if learning_links.get(language) and learning_links[language].get(topic) %}
+
+-
+<a href="{{ learning_links[language][topic] }}" target="_blank">
+▶ Watch YouTube Video
+</a>
+
+{% else %}
+
+- No video available
+
+{% endif %}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<h3>🎉 No weak areas. Great Job!</h3>
+
+{% endif %}
+
+
+<hr>
+
+
+{% if percentage >= 80 %}
+
+<br>
+<a href="/next_topic">➡ Go to Next Topic Test</a>
+
+{% else %}
+
+<br>
+<a href="/test">🔁 Retake Test</a>
+
+{% endif %}
+
+
+<br><br>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
