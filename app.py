@@ -1,5 +1,6 @@
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, jsonify
 import sqlite3
+from projects_data import projects
 
 app = Flask(__name__)
 app.secret_key = "secret123"
@@ -245,10 +246,9 @@ questions = {
 }
 
 # ---------------- ROUTES ----------------
-
 @app.route("/")
 def home():
-    return redirect("/login")
+    return render_template("home.html")
 
 # REGISTER
 @app.route("/register", methods=["GET", "POST"])
@@ -371,6 +371,21 @@ def next_topic():
 def logout():
     session.clear()
     return redirect("/login")
+# PROJECT RECOMMENDATIONS
+@app.route("/recommend-projects")
+def recommend_projects():
 
+    if "language" not in session:
+        return jsonify({"recommended_projects": []})
+
+    language = session.get("language")
+
+    recommended = []
+
+    for p in projects:
+        if language.lower() in [s.lower() for s in p["skills"]]:
+            recommended.append(p)
+
+    return jsonify({"recommended_projects": recommended})
 if __name__ == "__main__":
     app.run(debug=True)

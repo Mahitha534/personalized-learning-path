@@ -120,7 +120,56 @@
 
 <a href="/dashboard">⬅ Back to Dashboard</a>
 
-</div>
 
+</div>
+<h2>Project Recommendations</h2>
+
+<button onclick="loadProjects()">Project Recommendation</button>
+
+<div id="projectList"></div>
+<script>
+
+function loadProjects(){
+
+fetch("/recommend-projects")
+.then(response => response.json())
+.then(data => {
+
+let container = document.getElementById("projectList")
+
+container.innerHTML = ""
+
+if(data.recommended_projects.length === 0){
+container.innerHTML = "<p>No projects available</p>"
+return
+}
+
+container.innerHTML += "<h3>Total Projects: " + data.recommended_projects.length + "</h3>"
+
+data.recommended_projects.forEach(project => {
+
+container.innerHTML += `
+<div style="border:1px solid #ccc; padding:15px; margin:10px; border-radius:8px">
+
+<h3>${project.name}</h3>
+
+<p>
+<a href="${project.github}" target="_blank">GitHub Repository</a>
+</p>
+
+<p>
+<a href="${project.youtube}" target="_blank">YouTube Tutorial</a>
+</p>
+
+</div>
+`
+
+})
+
+})
+
+}
+
+</script>
 </body>
 </html>
